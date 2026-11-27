@@ -95,34 +95,71 @@ Belum ada proyek dibuat.
 <script>
 const $ = id => document.getElementById(id);
 
-$("buat").addEventListener("click", function(){
-const judul = $("judul").value.trim();
-const prompt = $("prompt").value.trim();
+$("buat").addEventListener("click", async function () {
+  const judul = $("judul").value.trim();
+  const prompt = $("prompt").value.trim();
 
-if(!judul || !prompt){
-$("status").textContent = "Silakan isi judul dan deskripsi video terlebih dahulu.";
-return;
-}
+  if (!judul || !prompt) {
+    $("status").textContent =
+      "Silakan isi judul dan deskripsi video.";
+    return;
+  }
 
-const data = {
-judul: judul,
-prompt: prompt,
-durasi: $("durasi").value,
-format: $("format").value,
-gaya: $("gaya").value
-};
+  const data = {
+    topic: judul + "\n\n" + prompt,
+    duration: $("durasi").value,
+    format: $("format").value,
+    style: $("gaya").value,
+    characters: "Sesuai kebutuhan"
+  };
 
-$("detail").textContent =
-"Judul: " + data.judul +
-" | Durasi: " + data.durasi +
-" | Format: " + data.format +
-" | Gaya: " + data.gaya;
+  $("buat").disabled = true;
+  $("buat").textContent = "⏳ AI sedang bekerja...";
+  $("status").textContent = "Menghubungi mesin AI Gemini...";
+  $("preview").textContent = "Sedang membuat naskah...";
+  $("detail").textContent = "Proyek sedang diproses.";
 
-$("status").textContent =
-"Brief berhasil disiapkan. Menunggu integrasi mesin AI video.";
+  try {
+    const response = await fetch("/api/generate", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify(data)
+    });
 
-$("preview").textContent =
-"Brief siap diproses. Mesin video AI belum terhubung.";
+    const hasil = await response.json();
+
+    if (!response.ok) {
+      throw new Error(hasil.error || "AI gagal memproses.");
+    }
+
+    if (!hasil.result) {
+      throw new Error("AI tidak memberikan hasil.");
+    }
+
+    $("status").textContent =
+      "✅ Berhasil! AI sudah menghasilkan naskah.";
+
+    $("preview").textContent = hasil.result;
+
+    $("detail").textContent =
+      "Judul: " + judul +
+      " | Durasi: " + data.duration +
+      " | Format: " + data.format +
+      " | Gaya: " + data.style;
+
+  } catch (error) {
+    $("status").textContent =
+      "❌ Gagal: " + error.message;
+
+    $("preview").textContent =
+      "Belum berhasil menghasilkan naskah.";
+
+  } finally {
+    $("buat").disabled = false;
+    $("buat").textContent = "🚀 BUAT VIDEO";
+  }
 });
 </script>
 </body>

@@ -1,74 +1,129 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="id">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Chik AI Video Studio — Prototype</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CHIK AI 2 — Video Studio</title>
 <style>
-:root{--bg:#0b1020;--panel:#131b31;--panel2:#1b2742;--text:#edf2ff;--muted:#aab6d3;--accent:#8b9cff;--line:#2b3858;--green:#7ee0b1}
-*{box-sizing:border-box}body{margin:0;background:linear-gradient(135deg,#0b1020,#121a30);color:var(--text);font:15px/1.5 system-ui, sans-serif}
-header{padding:26px max(20px,calc((100% - 1100px)/2));border-bottom:1px solid var(--line);background:#0c1326}
-h1{margin:0;font-size:25px}header p{color:var(--muted);margin:6px 0 0}
-main{max-width:1100px;margin:24px auto;padding:0 18px;display:grid;grid-template-columns:1.1fr .9fr;gap:18px}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:0 10px 35px #0003}
-h2{font-size:18px;margin:0 0 14px}label{display:block;color:var(--muted);font-size:13px;margin:12px 0 6px}
-input,textarea,select{width:100%;background:#0d1529;color:var(--text);border:1px solid var(--line);border-radius:9px;padding:11px;font:inherit}
-textarea{min-height:125px;resize:vertical}button{border:0;border-radius:10px;background:var(--accent);color:#10162b;padding:11px 15px;font-weight:700;cursor:pointer}
-button.secondary{background:var(--panel2);color:var(--text);border:1px solid var(--line)}
-.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}.hint{color:var(--muted);font-size:12px}
-.pill{display:inline-block;border:1px solid var(--line);border-radius:99px;padding:4px 9px;color:var(--green);font-size:12px}
-.scene{padding:12px;border:1px solid var(--line);border-radius:10px;margin:9px 0;background:#10182c}
-.scene strong{display:block}.scene small{color:var(--muted)}
-#status{margin-top:12px;color:var(--green);min-height:22px}
-pre{white-space:pre-wrap;background:#0d1529;padding:12px;border-radius:10px;color:#dce5ff;max-height:240px;overflow:auto}
-@media(max-width:800px){main{grid-template-columns:1fr}}
+*{box-sizing:border-box}
+body{margin:0;background:#080d1b;color:#edf2ff;font-family:Arial,sans-serif}
+header{padding:24px 7%;background:#111a30;border-bottom:1px solid #293653}
+header h1{margin:0;color:#a5b4fc;font-size:27px}
+header p{color:#aab6d3}
+main{max-width:1100px;margin:30px auto;padding:0 18px}
+.layout{display:grid;grid-template-columns:1.1fr .9fr;gap:20px}
+.card{background:#131d33;border:1px solid #293653;border-radius:16px;padding:22px}
+h2{font-size:19px;margin-top:0}
+label{display:block;margin:15px 0 7px;color:#bdc9e5;font-size:14px}
+input,textarea,select{width:100%;padding:13px;background:#0b1428;color:white;border:1px solid #354568;border-radius:9px;font-size:15px}
+textarea{min-height:145px;resize:vertical}
+button{width:100%;padding:15px;margin-top:18px;border:0;border-radius:10px;background:linear-gradient(90deg,#6678ff,#9b70ff);color:white;font-weight:bold;font-size:16px;cursor:pointer}
+button:hover{opacity:.9}
+.preview{min-height:260px;background:#080e1d;border:1px dashed #52648d;border-radius:12px;display:flex;align-items:center;justify-content:center;text-align:center;padding:20px;color:#aab6d3}
+.status{margin-top:15px;padding:13px;background:#0b1428;border-radius:9px;color:#aab6d3;font-size:14px}
+.note{color:#9eaccb;font-size:12px;line-height:1.6}
+@media(max-width:750px){.layout{grid-template-columns:1fr}header{padding:20px}}
 </style>
 </head>
 <body>
-<header><h1>🎬 Chik AI Video Studio</h1><p>Prototype — ChatGPT sebagai operator produksi, website milik Chik.</p></header>
+<header>
+<h1>🎬 CHIK AI 2</h1>
+<p>AI Video Studio — Wujudkan ide menjadi video.</p>
+</header>
+
 <main>
+<div class="layout">
 <section class="card">
-<h2>1. Buat proyek video</h2>
-<label>Judul proyek</label><input id="title" value="Sistem Gerak pada Manusia">
-<label>Durasi target</label><select id="duration"><option>2 menit 30 detik</option><option>3 menit</option><option>5 menit</option></select>
-<label>Format</label><select id="format"><option>16:9 Horizontal</option><option>9:16 Vertikal</option></select>
-<label>Gaya visual</label><select id="style"><option>Animasi 3D ceria, edukatif, realistis</option><option>Animasi 3D kartun</option><option>3D realistis sinematik</option></select>
-<label>Karakter tetap</label><input id="characters" value="Bilqis, Nia, Bella — perempuan, jas laboratorium putih">
-<label>Naskah / arahan</label><textarea id="script">Buat video edukasi untuk siswa SD tentang sistem gerak manusia. Jelaskan tulang, otot, sendi, contoh aktivitas sehari-hari, kesimpulan, dan penutup. Gunakan Bahasa Indonesia.</textarea>
-<div class="actions"><button id="plan">Susun rencana produksi</button><button class="secondary" id="copy">Salin brief untuk ChatGPT</button></div>
-<p class="hint">Prototipe ini menyimpan brief di browser saat halaman terbuka. Belum mengirim permintaan ke layanan video eksternal.</p>
-<div id="status"></div>
-</section>
-<aside class="card">
-<h2>2. Rencana adegan</h2><span class="pill">Draft otomatis lokal</span>
-<div id="scenes">
-<div class="scene"><strong>Scene 1 — Pembukaan</strong><small>Perkenalan karakter dan tujuan pembelajaran.</small></div>
-<div class="scene"><strong>Scene 2 — Pengantar</strong><small>Contoh berjalan, berlari, melompat, dan menulis.</small></div>
-<div class="scene"><strong>Scene 3 — Tulang, otot, sendi</strong><small>Visual anatomi edukatif dan penjelasan fungsi.</small></div>
-<div class="scene"><strong>Scene 4 — Kegiatan sehari-hari</strong><small>Ketiga karakter memperagakan gerakan.</small></div>
-<div class="scene"><strong>Scene 5 — Kesimpulan</strong><small>Rangkuman fungsi tulang, otot, dan sendi.</small></div>
-<div class="scene"><strong>Scene 6 — Penutup</strong><small>Salam penutup dan ajakan menjaga kesehatan.</small></div>
+<h2>✨ Buat Video AI</h2>
+
+<label>Judul video</label>
+<input id="judul" placeholder="Contoh: Sistem Gerak Manusia">
+
+<label>Deskripsi / Prompt video</label>
+<textarea id="prompt" placeholder="Jelaskan video yang ingin kamu buat secara detail..."></textarea>
+
+<label>Durasi video</label>
+<select id="durasi">
+<option value="30 detik">30 detik</option>
+<option value="60 detik">60 detik</option>
+<option value="90 detik" selected>90 detik</option>
+<option value="120 detik">120 detik</option>
+</select>
+
+<label>Format video</label>
+<select id="format">
+<option value="16:9">16:9 — Landscape</option>
+<option value="9:16">9:16 — TikTok / Reels</option>
+<option value="1:1">1:1 — Kotak</option>
+</select>
+
+<label>Gaya visual</label>
+<select id="gaya">
+<option>Animasi 3D Pixar</option>
+<option>Animasi kartun 3D</option>
+<option>Realistis sinematik</option>
+<option>Animasi edukasi profesional</option>
+</select>
+
+<button id="buat">🚀 BUAT VIDEO</button>
+
+<div class="status" id="status">
+Status: Menunggu perintah.
 </div>
-<h2 style="margin-top:20px">3. Status produksi</h2>
-<p><span class="pill">Prototype / belum terhubung API</span></p>
-<p class="hint">Setelah integrasi backend, status yang direncanakan: Brief diterima → Adegan dibuat → Klip dirender → Audio/subtitle → Penggabungan → MP4 siap diunduh.</p>
-<pre id="output">Belum ada brief yang dibuat.</pre>
-</aside>
+<p class="note">
+Antarmuka sudah disiapkan. Mesin generasi video AI belum terhubung.
+</p>
+</section>
+
+<section class="card">
+<h2>🎥 Pratinjau Video</h2>
+<div class="preview" id="preview">
+<div>
+<div style="font-size:45px">▶</div>
+<p>Hasil video akan ditampilkan di sini.</p>
+</div>
+</div>
+
+<h2 style="margin-top:22px">📋 Detail Proyek</h2>
+<div class="status" id="detail">
+Belum ada proyek dibuat.
+</div>
+</section>
+</div>
 </main>
+
 <script>
-const $=id=>document.getElementById(id);
-function brief(){return {
- project:$('title').value, duration:$('duration').value, format:$('format').value,
- style:$('style').value, characters:$('characters').value, script:$('script').value,
- workflow:["scene breakdown","video generation per scene","voiceover and subtitles","stitch clips","export MP4"]
-};}
-$('plan').onclick=()=>{
- const b=brief(); $('output').textContent=JSON.stringify(b,null,2);
- $('status').textContent="Rencana produksi disusun secara lokal. Belum ada video yang dirender.";
+const $ = id => document.getElementById(id);
+
+$("buat").addEventListener("click", function(){
+const judul = $("judul").value.trim();
+const prompt = $("prompt").value.trim();
+
+if(!judul || !prompt){
+$("status").textContent = "Silakan isi judul dan deskripsi video terlebih dahulu.";
+return;
+}
+
+const data = {
+judul: judul,
+prompt: prompt,
+durasi: $("durasi").value,
+format: $("format").value,
+gaya: $("gaya").value
 };
-$('copy').onclick=()=>{
- const b=brief(); const txt="Tolong bertindak sebagai operator produksi untuk brief berikut:\n"+JSON.stringify(b,null,2)+
- "\nSusun prompt klip per adegan, durasi tiap klip, dialog, subtitle, dan instruksi integrasi. Jangan mengklaim MP4 sudah dibuat sebelum benar-benar dirender.";
- navigator.clipboard?.writeText(txt).then(()=>{$('status').textContent="Brief disalin. Tempelkan ke chat ChatGPT."}).catch(()=>{$('output').textContent=txt;$('status').textContent="Brief ditampilkan di panel kanan untuk disalin."});
-};
+
+$("detail").textContent =
+"Judul: " + data.judul +
+" | Durasi: " + data.durasi +
+" | Format: " + data.format +
+" | Gaya: " + data.gaya;
+
+$("status").textContent =
+"Brief berhasil disiapkan. Menunggu integrasi mesin AI video.";
+
+$("preview").textContent =
+"Brief siap diproses. Mesin video AI belum terhubung.";
+});
 </script>
-</body></html>
+</body>
+</html>
